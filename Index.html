@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study_Quest_September</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css">
+  <style>
+    :root {
+      --primary: #8f5b19;
+      --accent: #c7983f;
+      --button-top: #d8aa4f;
+      --bg: #efe3c5;
+      --card-bg: #fff8e7;
+      --text: #312210;
+      --text-sub: #755f3e;
+      --border: #c8a86a;
+      --spacing: 16px;
+      --radius: 10px;
+      --font-main: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+
+    body[data-theme="ocean"] { --primary: #087f8c; --accent: #2fb7bd; --button-top: #40c8cf; --bg: #d9f0f2; --card-bg: #f5feff; --text: #073f4a; --text-sub: #356b72; --border: #66b8c0; }
+    body[data-theme="forest"] { --primary: #2f7d32; --accent: #86a64c; --button-top: #9bb85d; --bg: #e2edcf; --card-bg: #fbfff3; --text: #213b1d; --text-sub: #52683f; --border: #91a86f; }
+    body[data-theme="sunset"] { --primary: #a95d16; --accent: #e49b39; --button-top: #efad4d; --bg: #f6dfbd; --card-bg: #fff7e9; --text: #4c2a0a; --text-sub: #855d32; --border: #d49a50; }
+    body[data-theme="sakura"] { --primary: #b83263; --accent: #db7794; --button-top: #e58aa4; --bg: #f7dde5; --card-bg: #fff7fa; --text: #4c1830; --text-sub: #8a5366; --border: #d28aa1; }
+    body[data-theme="dark"] { --primary: #c7983f; --accent: #8aa4ff; --button-top: #d7ac55; --bg: #16130f; --card-bg: #282119; --text: #f6ead2; --text-sub: #c9b995; --border: #6c5731; }
+    body[data-theme="rainbow"] { --primary: #8b46d9; --accent: #ffb000; --button-top: #ffbd23; --bg: linear-gradient(135deg, #ffcf56, #ff6b8a, #8b46d9, #21a0ff); --card-bg: rgba(255,248,231,.96); --text: #261a10; --text-sub: #72573b; --border: #e5b84f; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body[data-theme="rainbow"] { background-size: 400% 400%; animation: rainbow-bg 15s ease infinite; }
+    @keyframes rainbow-bg { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255,255,255,.32), transparent 16%),
+        linear-gradient(90deg, rgba(80,45,10,.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(80,45,10,.06) 1px, transparent 1px);
+      background-size: auto, 42px 42px, 42px 42px;
+      opacity: .9;
+    }
+
+    #app {
+      max-width: 760px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: clamp(16px, 3vw, 28px);
+      position: relative;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 30px);
+      box-shadow: 0 16px 34px rgba(49,34,16,.16), inset 0 0 0 1px rgba(255,255,255,.45);
+      margin-bottom: var(--spacing);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(143,91,25,.22);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+    h1, h2, h3 {
+      margin: 0 0 16px;
+      text-align: center;
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--text);
+    }
+    h1 {
+      font-size: clamp(30px, 7vw, 48px);
+      text-shadow: 0 2px 0 rgba(255,255,255,.5);
+    }
+    h1::before, h1::after { content: "◆"; color: var(--accent); font-size: .45em; vertical-align: middle; margin: 0 10px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255,255,255,.72);
+      color: var(--text);
+      font-size: 16px;
+      box-shadow: inset 0 2px 5px rgba(49,34,16,.08);
+    }
+    button {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 2px solid rgba(75,45,10,.28);
+      border-radius: 8px;
+      background: linear-gradient(180deg, var(--button-top), var(--primary));
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 0 rgba(68,39,9,.28), 0 10px 18px rgba(49,34,16,.12);
+    }
+    button:active { transform: translateY(2px); box-shadow: 0 3px 0 rgba(68,39,9,.28); opacity: .94; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-outline {
+      background: rgba(255,255,255,.34);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      margin-top: 8px;
+      box-shadow: none;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .muted { color: var(--text-sub); text-align: center; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent), var(--primary));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,.45);
+      box-shadow: 0 4px 10px rgba(49,34,16,.16);
+    }
+    .level-display {
+      width: min(220px, 70vw);
+      margin: 14px auto;
+      padding: 10px 18px;
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,.4);
+      box-shadow: inset 0 0 18px rgba(199,152,63,.18);
+    }
+    .quest-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,.36);
+      box-shadow: 0 4px 10px rgba(49,34,16,.08);
+    }
+    .quest-card:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .quest-card.cleared { background: rgba(47,125,50,.13); }
+    .option-btn { background: rgba(255,255,255,.5); color: var(--text); border: 2px solid var(--border); justify-content: flex-start; text-align: left; margin-bottom: 10px; box-shadow: none; }
+    .option-btn.correct { background: #248a3d; border-color: #248a3d; color: #fff; }
+    .option-btn.wrong { background: #d70015; border-color: #d70015; color: #fff; }
+    .ranking-list {
+      margin-top: 24px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: rgba(255,255,255,.28);
+    }
+    .badge-board {
+      margin-top: 18px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: rgba(255,255,255,.28);
+    }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .achievement-badge {
+      min-height: 112px;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255,255,255,.44);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .achievement-badge.locked {
+      opacity: .55;
+      filter: grayscale(.75);
+      background: rgba(255,255,255,.18);
+    }
+    .badge-medal {
+      font-size: 28px;
+      line-height: 1;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .badge-name {
+      font-weight: 800;
+      color: var(--text);
+    }
+    .badge-condition {
+      color: var(--text-sub);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .ranking-item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+    .ranking-rank { width: 42px; font-weight: 700; }
+    .ranking-name { flex: 1; }
+    .ranking-level { color: var(--primary); font-weight: 700; }
+    .world-map {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .area-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255,255,255,.35);
+      box-shadow: 0 6px 14px rgba(49,34,16,.1);
+      cursor: pointer;
+    }
+    .area-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .area-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.22));
+      border: 1px solid rgba(255,255,255,.55);
+    }
+    .area-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-sub);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .area-description {
+      color: var(--text-sub);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .progress-bar {
+      height: 9px;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: rgba(49,34,16,.12);
+      overflow: hidden;
+      border: 1px solid rgba(49,34,16,.12);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .map-note {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      color: var(--text-sub);
+      background: rgba(255,255,255,.25);
+      font-size: 14px;
+      text-align: center;
+    }
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,.8);
+      z-index: 1000;
+    }
+    .spinner { width: 40px; height: 40px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 32px);
+      background: rgba(0,0,0,.82);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity .25s;
+      pointer-events: none;
+      z-index: 2000;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,.5);
+      z-index: 1100;
+      padding: 16px;
+    }
+    .modal-content { width: min(420px, 100%); background: var(--card-bg); border-radius: var(--radius); padding: 24px; position: relative; }
+    .close-btn { position: absolute; top: 12px; right: 16px; font-size: 28px; cursor: pointer; }
+
+    .screen-title {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .screen-title::before, .screen-title::after {
+      content: "";
+      width: 42px;
+      height: 2px;
+      background: var(--border);
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+  <div id="app">
+    <div id="screen-login" class="screen active">
+      <div class="card">
+        <div class="screen-title">冒険者認証</div>
+        <h1>Study_Quest_September</h1>
+        <p class="muted">社会科の復習をクエスト形式で進めよう</p>
+        <input type="text" id="login-id" placeholder="生徒ID" autocomplete="username">
+        <input type="password" id="login-pass" placeholder="パスワード" autocomplete="current-password">
+        <button id="btn-login" onclick="handleLogin()">冒険を開始する</button>
+      </div>
+    </div>
+
+    <div id="screen-mypage" class="screen">
+      <div class="card">
+        <div id="user-info" style="text-align:center;">
+          <div class="badge" id="display-title">初級探検家</div>
+          <h2 id="display-name">ユーザー名</h2>
+          <div class="level-display">Lv.<span id="display-level">1</span></div>
+          <p class="muted">現在のテーマ: <span id="display-theme-name">ライト</span></p>
+        </div>
+        <button onclick="showWorldMap()">冒険マップを見る</button>
+        <button onclick="showQuestList()">クエストへ出発！</button>
+        <button class="btn-outline" onclick="showSettings()">設定・ニックネーム・音</button>
+        <div class="badge-board">
+          <h3>獲得バッジ</h3>
+          <div id="badge-items" class="badge-grid"></div>
+        </div>
+        <div class="ranking-list">
+          <h3>ランキング トップ20</h3>
+          <div id="ranking-items"></div>
+        </div>
+        <div id="admin-tools" style="display:none; margin-top:16px;">
+          <button style="background:#5856d6;" onclick="showAdminPanel()">先生用管理メニュー</button>
+        </div>
+        <button class="btn-outline" onclick="logout()" style="border-color:var(--text-sub); color:var(--text-sub); margin-top:16px;">ログアウト</button>
+      </div>
+    </div>
+
+    <div id="screen-map" class="screen">
+      <button class="btn-outline" onclick="showMyPage()" style="margin-bottom:16px; width:auto;">戻る</button>
+      <div class="screen-title">冒険マップ</div>
+      <h2>世界を選ぶ</h2>
+      <p class="muted">分野ごとのエリアを探索して、クエストを進めよう。</p>
+      <div id="world-map-container" class="world-map"></div>
+      <div class="map-note">合格したクエストが増えると、エリアの探索率が上がります。</div>
+    </div>
+
+    <div id="screen-quests" class="screen">
+      <button class="btn-outline" onclick="showMyPage()" style="margin-bottom:16px; width:auto;">戻る</button>
+      <div class="screen-title">クエストボード</div>
+      <h2 id="quest-list-title">クエスト選択</h2>
+      <p class="muted">80点以上で合格。合格するとレベルが1つ上がります。</p>
+      <div id="quest-list-container"></div>
+    </div>
+
+    <div id="screen-quiz" class="screen">
+      <div class="card">
+        <div class="screen-title">挑戦中</div>
+        <div style="display:flex; justify-content:space-between; gap:12px; font-size:14px; margin-bottom:12px;">
+          <span id="quiz-progress">第1問 / 10問</span>
+          <span id="quiz-type">形式: 4択</span>
+        </div>
+        <h3 id="quiz-text">問題文</h3>
+        <div id="quiz-options"></div>
+        <div id="quiz-input-container" style="display:none;">
+          <input type="text" id="quiz-answer-input" placeholder="答えを入力してください">
+          <button onclick="checkTextAnswer()">回答を送信</button>
+        </div>
+        <div id="quiz-feedback" style="display:none; margin-top:16px; padding:12px; border-radius:8px; text-align:center;">
+          <div id="feedback-icon" style="font-size:24px;"></div>
+          <p id="feedback-text"></p>
+          <button id="btn-next-quiz" onclick="nextQuestion()">次の問題へ</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-result" class="screen">
+      <div class="card" style="text-align:center;">
+        <div class="screen-title">冒険の記録</div>
+        <div style="font-size:56px;">★</div>
+        <h2>リザルト</h2>
+        <p style="font-size:20px;">スコア: <span id="result-score">0</span>点</p>
+        <div id="level-up-message" style="display:none; margin-top:24px; color:var(--primary);">
+          <div style="font-size:24px; font-weight:700;">合格おめでとう！</div>
+          <div style="font-size:36px; font-weight:800;">レベルアップ</div>
+          <p>新しい称号とテーマが解放されました。</p>
+        </div>
+        <div id="game-clear-view" style="display:none; margin-top:24px; padding:20px; background:rgba(255,45,85,.1); border-radius:12px; border:2px dashed #ff2d55;">
+          <h2 style="color:#ff2d55;">王国の賢者</h2>
+          <p>すべてのクエストを制覇しました。</p>
+        </div>
+        <button onclick="showMyPage()" style="margin-top:24px;">マイページへ戻る</button>
+      </div>
+    </div>
+
+    <div id="screen-admin" class="screen">
+      <button class="btn-outline" onclick="showMyPage()" style="margin-bottom:16px; width:auto;">戻る</button>
+      <div class="screen-title">先生用</div>
+      <h2>先生用管理メニュー</h2>
+      <div class="card">
+        <h3>生徒のパスワード管理</h3>
+        <div id="student-list-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3>設定</h3>
+      <p class="muted" style="text-align:left;">ニックネーム</p>
+      <input type="text" id="new-name-input" placeholder="新しい名前">
+      <button onclick="handleChangeName()">名前を保存</button>
+      <p class="muted" style="text-align:left; margin-top:24px;">サウンド</p>
+      <button id="btn-bgm-toggle" class="btn-outline" onclick="toggleBGM()">BGMを再生中</button>
+      <h3 style="margin-top:24px;">パスワード変更</h3>
+      <input type="password" id="current-pass" placeholder="現在のパスワード">
+      <input type="password" id="new-pass" placeholder="新しいパスワード">
+      <input type="password" id="confirm-pass" placeholder="新しいパスワード確認">
+      <button onclick="handleChangePassword()">パスワードを更新</button>
+    </div>
+  </div>
+
+  <audio id="bgm-player" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+  <audio id="se-fanfare" src="https://www.soundjay.com/misc/sounds/fanfare-01.mp3"></audio>
+  <div id="loading-overlay"><div class="spinner"></div></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+  <script>
+    let state = { user: null, isAdmin: false, currentQuest: null, questions: [], currentIndex: 0, correctCount: 0 };
+    const THEME_NAMES = { light: 'ライト', ocean: 'オーシャン', forest: 'フォレスト', sunset: 'サンセット', sakura: 'サクラ', dark: 'ダーク', rainbow: 'レインボー' };
+    const AREA_DEFS = [
+      {
+        id: 'geo',
+        title: '地理の森',
+        icon: '森',
+        prefix: 'G',
+        description: '世界の地形や国々をたどる、緑深い探索エリアです。',
+      },
+      {
+        id: 'history',
+        title: '歴史の遺跡',
+        icon: '遺',
+        prefix: 'H',
+        description: '古代文明から日本の成り立ちまで、遺跡をめぐるエリアです。',
+      },
+    ];
+
+    function navigate(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    function showLoading(show) { document.getElementById('loading-overlay').style.display = show ? 'flex' : 'none'; }
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.opacity = 1;
+      setTimeout(() => toast.style.opacity = 0, 3000);
+    }
+    function callServer(name, args, onSuccess) {
+      showLoading(true);
+      google.script.run
+        .withSuccessHandler(res => { showLoading(false); onSuccess(res); })
+        .withFailureHandler(err => { showLoading(false); showToast(err.message || String(err)); })
+        [name](...args);
+    }
+
+    function handleLogin() {
+      const id = document.getElementById('login-id').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      if (!id || !pass) return showToast('IDとパスワードを入力してください。');
+      unlockAudio();
+      callServer('login', [id, pass], res => {
+        if (!res.success) return showToast(res.error);
+        state.user = res.user;
+        state.isAdmin = res.isAdmin;
+        applyTheme(res.user.theme);
+        if (res.user.id !== 'admin') startBgm();
+        showMyPage();
+        if (Number(res.user.level) === 1) startTour();
+      });
+    }
+    function unlockAudio() {
+      const bgm = document.getElementById('bgm-player');
+      const fanfare = document.getElementById('se-fanfare');
+      bgm.volume = 0;
+      bgm.play().catch(() => {});
+      fanfare.volume = 0;
+      fanfare.play().then(() => { fanfare.pause(); fanfare.currentTime = 0; }).catch(() => {});
+    }
+    function startBgm() {
+      const bgm = document.getElementById('bgm-player');
+      bgm.volume = 0.3;
+      bgm.play().catch(() => {});
+    }
+    function toggleBGM() {
+      const bgm = document.getElementById('bgm-player');
+      const btn = document.getElementById('btn-bgm-toggle');
+      if (bgm.paused) {
+        bgm.volume = 0.3;
+        bgm.play().catch(() => showToast('音声を再生できませんでした。'));
+        btn.innerText = 'BGMを再生中';
+      } else {
+        bgm.pause();
+        btn.innerText = 'BGMを停止中';
+      }
+    }
+    function applyTheme(theme) {
+      document.body.setAttribute('data-theme', theme || 'light');
+      const label = document.getElementById('display-theme-name');
+      if (label) label.innerText = THEME_NAMES[theme] || 'ライト';
+    }
+    function logout() {
+      document.getElementById('bgm-player').pause();
+      state = { user: null, isAdmin: false, currentQuest: null, questions: [], currentIndex: 0, correctCount: 0 };
+      applyTheme('light');
+      navigate('screen-login');
+    }
+
+    function showMyPage() {
+      callServer('getMyPageData', [state.user.id], res => {
+        if (!res.success) return showToast(res.error);
+        state.user = res.user;
+        document.getElementById('display-name').innerText = res.user.name;
+        document.getElementById('display-level').innerText = res.user.level;
+        document.getElementById('display-title').innerText = getTitleForLevel(Number(res.user.level));
+        document.getElementById('admin-tools').style.display = state.isAdmin ? 'block' : 'none';
+        applyTheme(res.user.theme);
+        renderBadges(res.badges || []);
+        renderRanking();
+        navigate('screen-mypage');
+      });
+    }
+    function renderBadges(badges) {
+      const container = document.getElementById('badge-items');
+      container.innerHTML = '';
+      badges.forEach(badge => {
+        const div = document.createElement('div');
+        div.className = `achievement-badge ${badge.earned ? '' : 'locked'}`;
+        div.innerHTML = `
+          <div class="badge-medal">${badge.earned ? '★' : '？'}</div>
+          <div class="badge-name"></div>
+          <div class="badge-condition"></div>`;
+        div.querySelector('.badge-name').innerText = badge.earned ? badge.name : '未獲得';
+        div.querySelector('.badge-condition').innerText = badge.earned ? badge.description : badge.description;
+        container.appendChild(div);
+      });
+    }
+    function renderRanking() {
+      google.script.run.withSuccessHandler(res => {
+        if (!res.success) return;
+        const container = document.getElementById('ranking-items');
+        container.innerHTML = '';
+        res.ranking.forEach((r, idx) => {
+          const div = document.createElement('div');
+          div.className = 'ranking-item';
+          div.innerHTML = `<span class="ranking-rank">${idx + 1}位</span><span class="ranking-name"></span><span class="ranking-level">Lv.${r.level}</span>`;
+          div.querySelector('.ranking-name').innerText = r.name;
+          container.appendChild(div);
+        });
+      }).getRanking();
+    }
+    function getTitleForLevel(level) {
+      if (level >= 8) return '王国の賢者';
+      if (level >= 6) return '上級研究員';
+      if (level >= 3) return '中級修行者';
+      return '初級探検家';
+    }
+
+    function showWorldMap() {
+      callServer('getQuestSummary', [state.user.id], res => {
+        renderWorldMap(res);
+        navigate('screen-map');
+      });
+    }
+    function renderWorldMap(quests) {
+      const container = document.getElementById('world-map-container');
+      container.innerHTML = '';
+      AREA_DEFS.forEach(area => {
+        const areaQuests = quests.filter(q => String(q.id).startsWith(area.prefix));
+        const cleared = areaQuests.filter(q => q.cleared).length;
+        const total = areaQuests.length;
+        const percent = total ? Math.round((cleared / total) * 100) : 0;
+        const div = document.createElement('div');
+        div.className = 'area-card';
+        div.innerHTML = `
+          <div class="area-icon">${area.icon}</div>
+          <div>
+            <strong></strong>
+            <div class="area-description"></div>
+            <div class="area-meta"><span>${cleared}/${total} 合格</span><span>探索率 ${percent}%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${percent}%"></div></div>
+          </div>`;
+        div.querySelector('strong').innerText = area.title;
+        div.querySelector('.area-description').innerText = area.description;
+        div.onclick = () => showQuestList(area.id);
+        container.appendChild(div);
+      });
+    }
+
+    function showQuestList(areaId) {
+      callServer('getQuestSummary', [state.user.id], res => {
+        const area = AREA_DEFS.find(a => a.id === areaId);
+        const quests = area ? res.filter(q => String(q.id).startsWith(area.prefix)) : res;
+        const container = document.getElementById('quest-list-container');
+        document.getElementById('quest-list-title').innerText = area ? area.title : 'クエスト選択';
+        container.innerHTML = '';
+        quests.forEach(q => {
+          const div = document.createElement('div');
+          div.className = `quest-card ${q.cleared ? 'cleared' : ''}`;
+          div.innerHTML = `<div><strong></strong><br><small>${q.count}問</small></div><div>${q.cleared ? '✅ 合格' : '挑戦する'}</div>`;
+          div.querySelector('strong').innerText = q.name;
+          div.onclick = () => startQuest(q.id);
+          container.appendChild(div);
+        });
+        navigate('screen-quests');
+      });
+    }
+    function startQuest(setId) {
+      state.currentQuest = setId;
+      callServer('getQuestions', [setId], res => {
+        if (!res.success) return showToast(res.error);
+        if (!res.questions.length) return showToast('問題がありません。');
+        state.questions = res.questions;
+        state.currentIndex = 0;
+        state.correctCount = 0;
+        renderQuestion();
+        navigate('screen-quiz');
+      });
+    }
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      document.getElementById('quiz-progress').innerText = `第${state.currentIndex + 1}問 / ${state.questions.length}問`;
+      document.getElementById('quiz-type').innerText = `形式: ${q.type}`;
+      document.getElementById('quiz-text').innerText = q.text;
+      document.getElementById('quiz-feedback').style.display = 'none';
+      const optionContainer = document.getElementById('quiz-options');
+      optionContainer.innerHTML = '';
+      if (q.type === '4択') {
+        optionContainer.style.display = 'block';
+        document.getElementById('quiz-input-container').style.display = 'none';
+        shuffleArray(q.options.slice()).forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.innerText = opt;
+          btn.onclick = () => checkOptionAnswer(opt, btn);
+          optionContainer.appendChild(btn);
+        });
+      } else {
+        optionContainer.style.display = 'none';
+        document.getElementById('quiz-input-container').style.display = 'block';
+        document.getElementById('quiz-answer-input').value = '';
+      }
+    }
+    function checkOptionAnswer(choice, btn) {
+      const q = state.questions[state.currentIndex];
+      const isCorrect = choice === q.answer;
+      showFeedback(isCorrect, q.explanation);
+      document.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        if (b.innerText === q.answer) b.classList.add('correct');
+        else if (b === btn && !isCorrect) b.classList.add('wrong');
+      });
+    }
+    function checkTextAnswer() {
+      const input = document.getElementById('quiz-answer-input').value;
+      if (!input.trim()) return;
+      const q = state.questions[state.currentIndex];
+      const answers = String(q.answer).split(/[,、/／]/).map(normalizeString);
+      showFeedback(answers.includes(normalizeString(input)), q.explanation);
+    }
+    function normalizeString(str) {
+      return String(str || '').trim().toLowerCase()
+        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xfee0))
+        .replace(/[\u30a1-\u30f6]/g, s => String.fromCharCode(s.charCodeAt(0) - 0x60))
+        .replace(/\s+/g, '');
+    }
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+    function showFeedback(correct, explanation) {
+      if (correct) state.correctCount++;
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.style.display = 'block';
+      feedback.style.backgroundColor = correct ? 'rgba(52,199,89,.12)' : 'rgba(255,59,48,.12)';
+      document.getElementById('feedback-icon').innerText = correct ? '正解' : 'ざんねん';
+      document.getElementById('feedback-text').innerText = explanation || '';
+    }
+    function nextQuestion() {
+      state.currentIndex++;
+      if (state.currentIndex < state.questions.length) renderQuestion();
+      else finishQuest();
+    }
+    function finishQuest() {
+      const score = Math.round((state.correctCount / state.questions.length) * 100);
+      callServer('submitResult', [state.user.id, state.currentQuest, score], res => {
+        if (!res.success) return showToast(res.error);
+        document.getElementById('result-score').innerText = score;
+        document.getElementById('level-up-message').style.display = res.leveledUp && res.newLevel !== 8 ? 'block' : 'none';
+        document.getElementById('game-clear-view').style.display = res.leveledUp && res.newLevel === 8 ? 'block' : 'none';
+        if (res.leveledUp) playFanfare();
+        navigate('screen-result');
+      });
+    }
+    function playFanfare() {
+      const fanfare = document.getElementById('se-fanfare');
+      fanfare.volume = 0.5;
+      fanfare.currentTime = 0;
+      fanfare.play().catch(() => {});
+    }
+
+    function showSettings() {
+      document.getElementById('new-name-input').value = state.user.name;
+      document.getElementById('modal-settings').style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('modal-settings').style.display = 'none'; }
+    function handleChangeName() {
+      const newName = document.getElementById('new-name-input').value.trim();
+      if (!newName) return showToast('名前を入力してください。');
+      callServer('updateUsername', [state.user.id, newName], res => {
+        if (!res.success) return showToast(res.error);
+        showToast('名前を更新しました。');
+        closeModal();
+        showMyPage();
+      });
+    }
+    function handleChangePassword() {
+      const curr = document.getElementById('current-pass').value;
+      const n1 = document.getElementById('new-pass').value;
+      const n2 = document.getElementById('confirm-pass').value;
+      if (!n1) return showToast('新しいパスワードを入力してください。');
+      if (n1 !== n2) return showToast('確認用パスワードが一致しません。');
+      callServer('updatePassword', [state.user.id, curr, n1], res => {
+        if (!res.success) return showToast(res.error);
+        showToast('パスワードを更新しました。');
+        closeModal();
+      });
+    }
+
+    function showAdminPanel() {
+      callServer('getStudentList', [], res => {
+        if (!res.success) return showToast(res.error);
+        const container = document.getElementById('student-list-container');
+        container.innerHTML = '';
+        res.students.forEach(s => {
+          if (s.id === 'admin') return;
+          const div = document.createElement('div');
+          div.className = 'quest-card';
+          div.innerHTML = `<div><strong></strong> (Lv.${s.level})<br><small>ID: ${s.id}</small></div><button style="width:auto; padding:8px 12px; font-size:12px;">リセット</button>`;
+          div.querySelector('strong').innerText = s.name;
+          div.querySelector('button').onclick = () => adminReset(s.id);
+          container.appendChild(div);
+        });
+        navigate('screen-admin');
+      });
+    }
+    function adminReset(studentId) {
+      const newPass = prompt(`${studentId} の新しいパスワードを入力してください`, '1234');
+      if (!newPass) return;
+      callServer('adminResetPassword', [studentId, newPass], res => {
+        if (!res.success) return showToast(res.error);
+        showToast('パスワードをリセットしました。');
+      });
+    }
+    function startTour() {
+      if (!window.driver || !window.driver.js) return;
+      window.driver.js.driver({
+        showProgress: true,
+        nextBtnText: '次へ',
+        prevBtnText: '前へ',
+        doneBtnText: 'わかった',
+        steps: [
+          { element: '#user-info', popover: { title: 'プロフィール', description: 'レベルや称号、テーマを確認できます。' } },
+          { element: 'button[onclick="showQuestList()"]', popover: { title: 'クエスト', description: 'ここから問題セットを選びます。' } },
+          { element: 'button[onclick="showSettings()"]', popover: { title: '設定', description: '名前、音、パスワードを変更できます。' } },
+        ],
+      }).drive();
+    }
+  </script>
+</body>
+
+</html>
